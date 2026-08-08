@@ -75,3 +75,9 @@ Measures the `Recall@8` accuracy of the router on a held-out dataset of natural 
 ```bash
 python scripts/evaluate.py
 ```
+
+### 4. Interactive Web UI (Streamlit)
+To see the two-stage routing happening in real-time through a beautiful web interface, launch the Streamlit app:
+```bash
+python -m streamlit run prototype/app.py
+```
