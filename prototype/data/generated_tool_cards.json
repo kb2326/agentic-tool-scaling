@@ -1,0 +1,32 @@
+[
+  {
+    "name": "cancel_invoice",
+    "category": "invoicing",
+    "description": "Cancels a sent invoice.",
+    "example_utterances": [
+      "can you post the cancel",
+      "i need to post my cancel",
+      "please handle the cancel"
+    ],
+    "parameters": {
+      "resource_id": "string"
+    },
+    "side_effect": "write",
+    "requires_confirmation": true
+  },
+  {
+    "name": "issue_refund",
+    "category": "payments",
+    "description": "Refunds a completed payment.",
+    "example_utterances": [
+      "can you post the refund",
+      "i need to post my refund",
+      "please handle the refund"
+    ],
+    "parameters": {
+      "resource_id": "string"
+    },
+    "side_effect": "write",
+    "requires_confirmation": true
+  }
+]

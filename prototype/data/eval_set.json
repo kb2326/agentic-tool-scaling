@@ -1,0 +1,49 @@
+{
+  "_comment": "Held-out evaluation set. Every utterance here is a PARAPHRASE that does NOT appear in mock_tools.json's example_utterances, and deliberately uses different vocabulary where possible. Measuring recall@K against the same strings the index was built from would be circular and would report a meaningless 100%.",
+  "cases": [
+    {"utterance": "bill jane 200 bucks for the design work", "expected_tool": "create_invoice"},
+    {"utterance": "draw up a charge for a client I just finished a project for", "expected_tool": "create_invoice"},
+    {"utterance": "push that draft out to the customer now", "expected_tool": "send_invoice"},
+    {"utterance": "mail the bill to whoever it's addressed to", "expected_tool": "send_invoice"},
+    {"utterance": "kill inv_998, I don't want them paying it", "expected_tool": "cancel_invoice"},
+    {"utterance": "scrap that bill, they settled in cash", "expected_tool": "cancel_invoice"},
+    {"utterance": "did that bill ever get settled", "expected_tool": "get_invoice_status"},
+    {"utterance": "is inv_44 still outstanding or did it clear", "expected_tool": "get_invoice_status"},
+    {"utterance": "give me everything that hasn't been paid yet", "expected_tool": "list_invoices"},
+    {"utterance": "which bills are still sitting unpaid", "expected_tool": "list_invoices"},
+
+    {"utterance": "wire 300 to my contractor", "expected_tool": "send_payment"},
+    {"utterance": "move 45 dollars over to sam@example.com", "expected_tool": "send_payment"},
+    {"utterance": "ping my flatmate for their half of the bill", "expected_tool": "request_payment"},
+    {"utterance": "chase up the 60 quid someone owes me", "expected_tool": "request_payment"},
+    {"utterance": "what money went out in the last fortnight", "expected_tool": "get_payment_history"},
+    {"utterance": "pull up everything I paid to acme corp", "expected_tool": "get_payment_history"},
+    {"utterance": "give that customer their money back", "expected_tool": "refund_payment"},
+    {"utterance": "reverse txn_881, it was a mistake", "expected_tool": "refund_payment"},
+
+    {"utterance": "does anyone currently have a complaint filed against me", "expected_tool": "list_disputes"},
+    {"utterance": "show me anything contested right now", "expected_tool": "list_disputes"},
+    {"utterance": "why did the buyer contest d_12", "expected_tool": "get_dispute_details"},
+    {"utterance": "how long do I have to reply on that contested charge", "expected_tool": "get_dispute_details"},
+    {"utterance": "push back on d_12 with my tracking number", "expected_tool": "respond_to_dispute"},
+    {"utterance": "upload proof of delivery for that contested charge", "expected_tool": "respond_to_dispute"},
+
+    {"utterance": "how much did I take in over the past quarter", "expected_tool": "get_sales_report"},
+    {"utterance": "give me the top line number for June", "expected_tool": "get_sales_report"},
+    {"utterance": "I need every line item for my accountant", "expected_tool": "get_transaction_report"},
+    {"utterance": "dump everything to csv for bookkeeping", "expected_tool": "get_transaction_report"},
+    {"utterance": "who spends the most with me", "expected_tool": "get_top_customers_report"},
+    {"utterance": "rank buyers by lifetime value", "expected_tool": "get_top_customers_report"},
+
+    {"utterance": "how does the recurring billing feature work", "expected_tool": "query_knowledge_base"},
+    {"utterance": "what does the documentation say about chargeback fees", "expected_tool": "query_knowledge_base"},
+    {"utterance": "explain the rules around cross border transfers", "expected_tool": "query_knowledge_base"},
+
+    {"utterance": "what can you actually do for me around billing", "expected_tool": "search_capabilities"},
+    {"utterance": "list the things you're able to handle", "expected_tool": "search_capabilities"},
+    {"utterance": "are you able to deal with contested charges at all", "expected_tool": "search_capabilities"},
+
+    {"utterance": "did the thing I asked for earlier finish", "expected_tool": "get_request_status"},
+    {"utterance": "where did my previous ask end up", "expected_tool": "get_request_status"}
+  ]
+}

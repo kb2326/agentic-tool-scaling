@@ -19,11 +19,14 @@ routing result, which is the part this prototype exists to demonstrate.
 
 import os
 import sys
+import sys
 from pathlib import Path
 
-from tool_router import ToolRouter
+# Add parent directory to path so we can import from core/
+sys.path.append(str(Path(__file__).parent.parent))
+from core.tool_router import ToolRouter
 
-TOOLS_PATH = Path(__file__).parent / "mock_tools.json"
+TOOLS_PATH = Path(__file__).parent.parent / "data" / "mock_tools.json"
 
 
 def to_json_schema(params: dict) -> dict:

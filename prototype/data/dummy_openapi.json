@@ -1,0 +1,23 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/v1/invoices/{id}/cancel": {
+      "post": {
+        "operationId": "cancel_invoice",
+        "summary": "Cancels a sent invoice.",
+        "tags": [
+          "Invoicing"
+        ]
+      }
+    },
+    "/v1/payments/refund": {
+      "post": {
+        "operationId": "issue_refund",
+        "summary": "Refunds a completed payment.",
+        "tags": [
+          "Payments"
+        ]
+      }
+    }
+  }
+}

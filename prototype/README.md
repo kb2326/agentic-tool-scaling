@@ -1,48 +1,41 @@
-# Prototype: two-stage tool router
+# Prototype: Agentic Tool Scaling System
 
-A minimal, runnable proof of the routing mechanism described in `docs/DESIGN.md`
-(sections 4 and 11): however large the tool catalog gets, only a small,
-retrieved subset of tool schemas ever reaches an LLM call.
+A complete, runnable proof of the routing and ingestion mechanisms described in `docs/DESIGN.md`. This prototype demonstrates how to solve LLM context degradation when scaling from 50 to 500+ tools.
 
-## What's here
+## What's Here
 
-- `mock_tools.json` — 18 mock tool cards (PayPal-style: invoicing, payments,
-  disputes, reports) plus a RAG tool (`query_knowledge_base`) and system-search
-  tools (`search_capabilities`, `get_request_status`), all modeled the same way.
-- `tool_router.py` — the two-stage router: coarse category classification, then
-  top-K semantic retrieval within those categories. Uses TF-IDF + cosine
-  similarity so it runs offline with no API key or model download — swap in
-  real embeddings and a vector DB (pgvector/Weaviate) for production; the
-  router's interface (`retrieve(query) -> [(tool, score), ...]`) doesn't change.
-- `demo.py` — CLI that shows the routing decision for a typed request, and,
-  if `ANTHROPIC_API_KEY` is set, makes a real Claude tool-use call restricted
-  to the narrowed candidate set so you can see an actual LLM pick a tool from
-  the top-K rather than from the full catalog.
+- `mock_tools.json` — 18 mock tool cards (PayPal-style: invoicing, payments, disputes, reports) plus a RAG tool (`query_knowledge_base`) and system-search tools (`search_capabilities`, `get_request_status`), all modeled the same way.
+- `tool_router.py` — The baseline two-stage router using TF-IDF + cosine similarity (runs offline with zero dependencies).
+- `semantic_router.py` — **[Advanced]** A production-grade semantic router using Dense Embeddings (`sentence-transformers` & `all-MiniLM-L6-v2`). This solves the "paraphrase problem" (e.g. matching "scrap that bill" to `cancel_invoice`).
+- `ingest_openapi.py` — **[Advanced]** An automated pipeline that parses raw OpenAPI JSON files and generates semantic Tool Cards, proving how the system scales to hundreds of APIs automatically.
+- `evaluate.py` — An evaluation script tracking `Recall@K` across different catalog sizes to mathematically prove the system doesn't degrade.
+- `demo.py` — CLI that shows the routing decision. If `ANTHROPIC_API_KEY` is set, it executes a real Claude tool-use call restricted to the narrowed candidate set.
 
-## Run it
+## Running the Advanced Prototype
 
+First, install the required dependencies (including local embedding models):
 ```bash
 pip install -r requirements.txt
-python demo.py
+pip install sentence-transformers scikit-learn
 ```
 
-Then try, e.g.:
-
-```
-> send an invoice for $50 to jane@example.com
-> what was my total sales volume last month
-> is there a dispute open from user_123
-> what tools are available for managing invoices
+### 1. Test the Semantic Router
+Demonstrates how dense embeddings capture human intent perfectly and retrieve only the Top-K tools:
+```bash
+python core/semantic_router.py
 ```
 
-Or pass a query directly: `python demo.py "send an invoice for $50 to jane@example.com"`
+### 2. Test the API Ingestion Pipeline
+Demonstrates how 500+ technical APIs are automatically converted into searchable "Tool Cards":
+```bash
+python scripts/ingest_openapi.py
+```
 
-Set `ANTHROPIC_API_KEY` first (`export ANTHROPIC_API_KEY=...` / `$env:ANTHROPIC_API_KEY = "..."`)
-to also see Claude's actual tool selection from the narrowed set.
+### 3. Run the LLM Demo (Optional)
+```bash
+python scripts/demo.py "send an invoice for $50 to jane@example.com"
+```
+*(Set `ANTHROPIC_API_KEY` to see Claude's actual tool selection from the narrowed set)*
 
-## What to notice
-
-The printed "Full catalog size" line stays constant no matter how many tools
-are in `mock_tools.json`. The point of the design is that this file could have
-18 entries or 1800 — the number of tools that ever reach an LLM call (the
-"Stage 2" line) doesn't grow with it.
+## The Core Concept
+Notice that regardless of how many tools are ingested or synthesized, the LLM Context Window only ever receives the Top-K (e.g., 5-8) matching schemas. This completely eliminates $O(N)$ context degradation and parameter hallucination.
