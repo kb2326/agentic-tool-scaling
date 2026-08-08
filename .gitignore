@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+.pytest_cache/
+.claude/settings.local.json
+
+# Employer-provided assignment materials: kept local for reference, not published
+# publicly (this is a public repo submitted for grading; publishing the
+# employer's own assessment text isn't ours to make public / searchable).
+Datazoic Programming Task.md
+Job Description_AI_Engineer_2025.md
+
+# Internal reference doc, not part of the submission
+docs/claude-code-best-practices.md

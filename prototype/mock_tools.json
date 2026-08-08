@@ -1,0 +1,233 @@
+[
+  {
+    "name": "create_invoice",
+    "category": "invoicing",
+    "description": "Create a draft invoice for a specific recipient and amount.",
+    "example_utterances": [
+      "send an invoice for $50 to jane@example.com",
+      "bill customer_123 for last month's consulting",
+      "create a draft invoice for a client",
+      "invoice someone for a service"
+    ],
+    "parameters": {"recipient_email": "string", "amount": "number", "currency": "string", "memo": "string?"},
+    "side_effect": "write",
+    "requires_confirmation": false
+  },
+  {
+    "name": "send_invoice",
+    "category": "invoicing",
+    "description": "Send an existing draft invoice to its recipient.",
+    "example_utterances": [
+      "send the invoice I just created",
+      "deliver invoice inv_123 to the customer",
+      "email that invoice out"
+    ],
+    "parameters": {"invoice_id": "string"},
+    "side_effect": "write",
+    "requires_confirmation": false
+  },
+  {
+    "name": "cancel_invoice",
+    "category": "invoicing",
+    "description": "Cancel a draft or sent invoice so it can no longer be paid.",
+    "example_utterances": [
+      "cancel invoice inv_123",
+      "void that invoice, the customer paid a different way",
+      "delete the invoice I sent by mistake"
+    ],
+    "parameters": {"invoice_id": "string"},
+    "side_effect": "write",
+    "requires_confirmation": true
+  },
+  {
+    "name": "get_invoice_status",
+    "category": "invoicing",
+    "description": "Check whether an invoice is paid, unpaid, overdue, or cancelled.",
+    "example_utterances": [
+      "has jane paid her invoice yet",
+      "what's the status of invoice inv_123",
+      "is this invoice overdue"
+    ],
+    "parameters": {"invoice_id": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "list_invoices",
+    "category": "invoicing",
+    "description": "List invoices, optionally filtered by status or recipient.",
+    "example_utterances": [
+      "show me all unpaid invoices",
+      "list every invoice I've sent this month",
+      "which invoices are still outstanding"
+    ],
+    "parameters": {"status": "string?", "recipient_email": "string?"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "send_payment",
+    "category": "payments",
+    "description": "Send a payment of money directly to a recipient.",
+    "example_utterances": [
+      "send $20 to bob@example.com",
+      "pay my supplier 300 dollars",
+      "transfer money to a friend"
+    ],
+    "parameters": {"recipient_email": "string", "amount": "number", "currency": "string"},
+    "side_effect": "write",
+    "requires_confirmation": true
+  },
+  {
+    "name": "request_payment",
+    "category": "payments",
+    "description": "Request a payment from someone else (a money request, not an invoice).",
+    "example_utterances": [
+      "request $15 from my roommate for utilities",
+      "ask jane to pay me back 40 dollars"
+    ],
+    "parameters": {"from_email": "string", "amount": "number", "currency": "string"},
+    "side_effect": "write",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_payment_history",
+    "category": "payments",
+    "description": "Retrieve past payment transactions, optionally filtered by date range or counterparty.",
+    "example_utterances": [
+      "show my payment history for last week",
+      "what payments did I send in July",
+      "list transactions with bob@example.com"
+    ],
+    "parameters": {"start_date": "string?", "end_date": "string?", "counterparty": "string?"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "refund_payment",
+    "category": "payments",
+    "description": "Refund a previously completed payment, in full or in part.",
+    "example_utterances": [
+      "refund the payment from customer_123",
+      "give a partial refund on transaction txn_456"
+    ],
+    "parameters": {"transaction_id": "string", "amount": "number?"},
+    "side_effect": "write",
+    "requires_confirmation": true
+  },
+  {
+    "name": "list_disputes",
+    "category": "disputes",
+    "description": "List open or historical payment disputes and chargebacks.",
+    "example_utterances": [
+      "is there a dispute open from user_123",
+      "show me all open disputes",
+      "any chargebacks this month"
+    ],
+    "parameters": {"status": "string?", "user_id": "string?"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_dispute_details",
+    "category": "disputes",
+    "description": "Get full details of a specific dispute, including reason and evidence deadline.",
+    "example_utterances": [
+      "what's the reason for dispute d_789",
+      "when is the evidence deadline for this dispute"
+    ],
+    "parameters": {"dispute_id": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "respond_to_dispute",
+    "category": "disputes",
+    "description": "Submit a response or evidence to an open dispute.",
+    "example_utterances": [
+      "respond to the dispute from user_123 with the shipping proof",
+      "submit evidence for dispute d_789"
+    ],
+    "parameters": {"dispute_id": "string", "response_text": "string", "evidence_url": "string?"},
+    "side_effect": "write",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_sales_report",
+    "category": "reports",
+    "description": "Get aggregate sales volume and revenue for a given period.",
+    "example_utterances": [
+      "what was my total sales volume last month",
+      "how much revenue did I make in Q2",
+      "give me a sales summary for last week"
+    ],
+    "parameters": {"start_date": "string", "end_date": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_transaction_report",
+    "category": "reports",
+    "description": "Get a detailed line-item report of all transactions in a period, for accounting/export purposes.",
+    "example_utterances": [
+      "export all transactions from last month",
+      "give me a detailed transaction report for tax purposes"
+    ],
+    "parameters": {"start_date": "string", "end_date": "string", "format": "string?"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_top_customers_report",
+    "category": "reports",
+    "description": "Get a ranked report of top customers by spend or transaction count.",
+    "example_utterances": [
+      "who are my top spending customers",
+      "rank my customers by how much they've paid me"
+    ],
+    "parameters": {"start_date": "string?", "end_date": "string?", "limit": "number?"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "query_knowledge_base",
+    "category": "docs",
+    "description": "Query product documentation and guides via retrieval-augmented generation to answer how-to and policy questions.",
+    "example_utterances": [
+      "how do I set up recurring invoices",
+      "what's your refund policy",
+      "explain how currency conversion fees work",
+      "what documentation do we have on API rate limits"
+    ],
+    "parameters": {"question": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "search_capabilities",
+    "category": "meta",
+    "description": "Search the system's own tool registry to answer questions about what actions/tools are available.",
+    "example_utterances": [
+      "what tools are available for managing invoices",
+      "can you handle refunds",
+      "what can you help me do with disputes",
+      "what actions do you support"
+    ],
+    "parameters": {"query": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  },
+  {
+    "name": "get_request_status",
+    "category": "meta",
+    "description": "Look up the status of a previous request made in this system, by id or 'last'.",
+    "example_utterances": [
+      "what's the status of my last request",
+      "did my refund request go through",
+      "check on request req_555"
+    ],
+    "parameters": {"request_id": "string"},
+    "side_effect": "read",
+    "requires_confirmation": false
+  }
+]
