@@ -28,16 +28,16 @@ flowchart TD
 
     Sup["👔 Supervisor Orchestrator<br/>(LangGraph)"]:::supervisor
     
-    subgraph Tool Router (The Librarian)
+    subgraph ToolRouter ["Tool Router (The Librarian)"]
         Sup --> |"Routes Request"| Class["🗂️ Stage 1: Coarse Classifier<br/>(Identifies 'Invoicing' Domain)"]:::librarian
         Class --> Ret["🔍 Stage 2: Vector Search<br/>(Finds the Top 5 Invoice Tools)"]:::librarian
     end
     
-    subgraph Vector Database (The Warehouse)
+    subgraph VectorDatabase ["Vector Database (The Warehouse)"]
         DB[("📦 500+ Tool Cards<br/>(API Specs + RAG + System)")]:::db -.-> |"Embedding Match"| Ret
     end
 
-    subgraph LLM Context (The Specialist)
+    subgraph LLMContext ["LLM Context (The Specialist)"]
         Ret --> |"Hands over ONLY 5 Tools"| Sub["🛠️ Invoicing Sub-Agent<br/>(LLM Context Window)"]:::worker
         Sub --> |"Accurately Selects"| Exec["⚙️ Tool Execution<br/>(create_invoice)"]:::worker
     end
