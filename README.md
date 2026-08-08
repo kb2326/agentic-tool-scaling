@@ -81,3 +81,4 @@ To see the two-stage routing happening in real-time through a beautiful web inte
 ```bash
 python -m streamlit run prototype/app.py
 ```
+![Streamlit UI Demo](streamlit_demo.png)
