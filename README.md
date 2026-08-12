@@ -1,4 +1,4 @@
-# Scalable Agentic Tool-Use System (Datazoic Assessment)
+# Scalable Agentic Tool-Use System 
 
 This repository contains the design and prototype for an agentic system capable of scaling from 50 (e.g., PayPal API collection) to 500+ tools without suffering from LLM context degradation, parameter hallucination, or routing confusion.
 
