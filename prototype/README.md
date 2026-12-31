@@ -8,7 +8,7 @@ A complete, runnable proof of the routing and ingestion mechanisms described in 
 - `tool_router.py` — The baseline two-stage router using TF-IDF + cosine similarity (runs offline with zero dependencies).
 - `semantic_router.py` — **[Advanced]** A production-grade semantic router using Dense Embeddings (`sentence-transformers` & `all-MiniLM-L6-v2`). This solves the "paraphrase problem" (e.g. matching "scrap that bill" to `cancel_invoice`).
 - `ingest_openapi.py` — **[Advanced]** An automated pipeline that parses raw OpenAPI JSON files and generates semantic Tool Cards, proving how the system scales to hundreds of APIs automatically.
-- `evaluate.py` — An evaluation script tracking `Recall@K` across different catalog sizes to mathematically prove the system doesn't degrade.
+- `evaluate.py` — An evaluation script that measures `Recall@K` at different catalog sizes. The keyword router drops from 57.9% with 18 tools to 44.7% with 1,000. See [Measured results](../README.md#measured-results).
 - `demo.py` — CLI that shows the routing decision. If `ANTHROPIC_API_KEY` is set, it executes a real Claude tool-use call restricted to the narrowed candidate set.
 
 ## Running the Advanced Prototype

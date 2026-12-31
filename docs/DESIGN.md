@@ -66,7 +66,7 @@ Enterprise systems must fail safely. Our architecture implements guardrails at t
 You cannot improve what you cannot measure. 
 
 *   **Observability (LangSmith):** The entire LangGraph execution trace is streamed to LangSmith. This allows engineers to visualize exact sub-agent routing paths, monitor API latency, and most importantly, log the exact tools the LLM chose to execute.
-*   **Evaluations (Recall@K):** We evaluate the system not just on LLM accuracy, but on **Retrieval Accuracy**. Using an evaluation script (`prototype/evaluate.py`), we track `Recall@8` (the probability that the correct tool is within the top 8 tools retrieved). By tuning our embedding models and BM25 hybrid search, we can maintain >90% Recall@8 even as the catalog grows from 50 to 1,000 tools.
+*   **Evaluations (Recall@K):** We evaluate the system not just on LLM accuracy, but on **Retrieval Accuracy**. Using an evaluation script (`prototype/evaluate.py`), we track `Recall@8` (the probability that the correct tool is within the top 8 tools retrieved). The target is above 90% Recall@8 as the catalog grows from 50 to 1,000 tools, using embeddings and BM25 hybrid search. The prototype has not reached it: the baseline keyword router measures 57.9% with 18 tools and 44.7% with 1,000, and the embedding router has not been scored yet. See [Measured results](../README.md#measured-results).
 
 ---
 
