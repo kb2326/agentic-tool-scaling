@@ -12,7 +12,7 @@ This repository contains the design and prototype for an agentic system capable 
 ## Architecture at a Glance
 To solve the $O(N)$ context degradation problem, this architecture decouples tool selection from the LLM prompt. 
 
-It uses a **Hierarchical LangGraph Orchestrator** paired with a **Vector-based Semantic Router (Tool RAG)**. When a user makes a request, the router searches a vector database of 500+ "Tool Cards" (enriched with human-like example utterances) and retrieves only the **Top 5 most relevant tools**. The LLM context window is only ever bound to these 5 tools, ensuring near-perfect accuracy regardless of the total catalog size.
+It uses a **Hierarchical LangGraph Orchestrator** paired with a **Vector-based Semantic Router (Tool RAG)**. When a user makes a request, the router searches a vector database of 500+ "Tool Cards" (enriched with human-like example utterances) and retrieves only the **Top 5 most relevant tools**. The LLM context window is only ever bound to these 5 tools, so the prompt stays small however large the catalog grows. The LLM can only pick the right tool if the router put it in that short list. That is the weak point today: see [Measured results](#measured-results).
 
 ```mermaid
 flowchart TD
@@ -47,9 +47,29 @@ flowchart TD
 
 ---
 
+## Measured results
+
+`Recall@8` is how often the right tool is among the 8 tools the LLM is shown. If it is missing, the LLM cannot pick it.
+
+| Tools in the catalog | Right tool in the top 8 | Right tool ranked first |
+|---:|---:|---:|
+| 18 | 57.9% | 36.8% |
+| 50 | 57.9% | 31.6% |
+| 100 | 55.3% | 31.6% |
+| 200 | 55.3% | 31.6% |
+| 500 | 47.4% | 31.6% |
+| 1,000 | 44.7% | 31.6% |
+
+- **What was tested:** the baseline keyword router (TF-IDF, `prototype/core/tool_router.py`), with 38 everyday phrases that do not appear in the tool cards. There are 18 hand-written tools. The rest are generated fillers.
+- **What was not tested:** the embedding router (`prototype/core/semantic_router.py`). It was written to fix this problem, but it has no score yet.
+- **Why it misses:** with 18 tools, 15 of the 16 misses happen in stage 1, which picks the wrong domain and so removes the right tool. In 9 of them the phrase shares no useful word with any tool card. For example, "scrap that bill" does not match "invoice".
+- **What this shows:** the prompt stays the same size as the catalog grows, but finding the right tool is not solved. The next step is to score the embedding router on the same 38 phrases.
+
+---
+
 ## Running the Prototype
 
-The prototype demonstrates how technical API endpoints are enriched into semantic Tool Cards and how the router retrieves them perfectly using dense embeddings.
+The prototype demonstrates how technical API endpoints are enriched into semantic Tool Cards and how the router searches them.
 
 ### Setup
 ```bash
@@ -75,6 +95,7 @@ Measures the `Recall@8` accuracy of the router on a held-out dataset of natural 
 ```bash
 python scripts/evaluate.py
 ```
+The output is explained in [Measured results](#measured-results).
 
 ### 4. Interactive Web UI (Streamlit)
 To see the two-stage routing happening in real-time through a beautiful web interface, launch the Streamlit app:
