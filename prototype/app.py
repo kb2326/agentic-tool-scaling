@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent))
 from core.semantic_router import SemanticToolRouter
 
-st.set_page_config(page_title="Datazoic Tool Router", page_icon="🧠", layout="centered")
+st.set_page_config(page_title="Tool Router", page_icon="🧠", layout="centered")
 
 @st.cache_resource(show_spinner="Loading embedding model (this takes a moment)...")
 def get_router():
@@ -15,7 +15,7 @@ def get_router():
     tools_path = Path(__file__).parent / "data" / "mock_tools.json"
     return SemanticToolRouter(tools_path)
 
-st.title("Datazoic Semantic Tool Router")
+st.title("Semantic Tool Router")
 st.markdown("""
 Welcome to the Two-Stage Semantic Router demo. 
 Instead of sending 500+ APIs to the LLM, type a natural language query below. 
