@@ -25,7 +25,7 @@ Instead of relying on the LLM to filter through 500 tools, tool routing is treat
 1.  **Semantic Tool Cards:** Technical APIs (e.g., `POST /v1/invoices/{id}/cancel`) are converted into JSON "Tool Cards". Crucially, these cards include synthetic `example_utterances` (e.g., *"scrap that bill"*).
 2.  **Stage 1 - Coarse Classification:** A lightweight classifier maps the user's intent to a broad domain (e.g., `Invoicing`), narrowing the search space.
 3.  **Stage 2 - Dense Vector Retrieval:** We embed the user's natural language query using a Dense Neural Embedding model (e.g., `all-MiniLM-L6-v2`) and perform a cosine similarity search against the Tool Cards in the Vector Database (e.g., pgvector, Qdrant).
-4.  **Result:** The domain sub-agent is only bound with the **Top-K matching tools**, completely neutralizing the $O(N)$ context degradation problem.
+4.  **Result:** The domain sub-agent is only bound with the **Top-K matching tools**, so the prompt stays the same size as the catalog grows. The LLM can still pick wrongly, and it cannot pick a tool that retrieval missed.
 
 ---
 

@@ -20,7 +20,7 @@ pip install sentence-transformers scikit-learn
 ```
 
 ### 1. Test the Semantic Router
-Demonstrates how dense embeddings capture human intent perfectly and retrieve only the Top-K tools:
+Shows which tools the dense-embedding router retrieves for a paraphrased request. This router has not been scored yet:
 ```bash
 python core/semantic_router.py
 ```
@@ -38,4 +38,4 @@ python scripts/demo.py "send an invoice for $50 to jane@example.com"
 *(Set `ANTHROPIC_API_KEY` to see Claude's actual tool selection from the narrowed set)*
 
 ## The Core Concept
-Notice that regardless of how many tools are ingested or synthesized, the LLM Context Window only ever receives the Top-K (e.g., 5-8) matching schemas. This completely eliminates $O(N)$ context degradation and parameter hallucination.
+Notice that regardless of how many tools are ingested or synthesized, the LLM Context Window only ever receives the Top-K (e.g., 5-8) matching schemas. This keeps the prompt the same size as the catalog grows. It does not stop the LLM from choosing a wrong tool or filling in a wrong parameter.
